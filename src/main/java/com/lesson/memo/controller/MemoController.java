@@ -150,7 +150,7 @@ public class MemoController {
         if (keyword == null || keyword.trim().isEmpty()) {
             memoList = memoRepository.findAll();
         } else {
-            memoList = memoRepository.findByTitleContaining(keyword);
+            memoList = memoRepository.findByTitleContainingOrContentContaining(keyword, keyword);
         }
         
         model.addAttribute("memos", memoList);
