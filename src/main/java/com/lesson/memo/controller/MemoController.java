@@ -153,6 +153,8 @@ public class MemoController {
             memoList = memoRepository.findByTitleContainingOrContentContaining(keyword, keyword);
         }
         
+        memoList.sort(Comparator.comparing(Memo::getPriority, Comparator.nullsLast(Comparator.naturalOrder())));
+        
         model.addAttribute("memos", memoList);
         model.addAttribute("keyword", keyword);
         
