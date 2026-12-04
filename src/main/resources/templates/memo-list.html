@@ -35,10 +35,14 @@
 <body>
     <div class="container">
         <div class="header">
-            <h1 class="app-title">メモ一覧</h1>
+            <div class="header" style="display: flex; align-items: center; justify-content: space-between; position: relative;"></div>
             <a th:href="@{/memos/new}" class="btn btn-primary">
                 <i class="ri-add-circle-line"></i> 新規メモ
             </a>
+            <h1 class="app-title" style="position: absolute; left: 50%; transform: translateX(-50%); margin: 0;">メモ一覧</h1>
+            <form th:action="@{/logout}" method="post" style="display: inline; margin-left: auto;">
+                <button type="submit" class="btn">ログアウト</button>
+            </form>
         </div>
 		
         <form th:action="@{/memos/search}" method="get" class="mb-3" style="margin-bottom: 20px; display: flex; gap: 8px;">
